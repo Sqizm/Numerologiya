@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Расчёт матрицы</title>
+    <link rel="stylesheet" href="css/styles.css">
+
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <div class="head-container">
+        <h2 class="h2-mod">Рассчитать матрицу</h2>
+        <h4 class="h4-mod">Введите дату рождения</h4>
+
+        <div><input class="input-mod" type="number" id="day" min="1" max="31" placeholder="День" required></div>
+        <div><input class="input-mod" type="number" id="month" min="1" max="12" placeholder="Месяц" required></div>
+        <div><input class="input-mod" type="number" id="year" placeholder="Год" required></div>
+        <button class="button-mod" id="calculate">Рассчитать</button>
+    </div>
+
+    <div id="myModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <p>Пожалуйста, введите числа!</p>
+        </div>
+    </div>
+
+    <div id="isDay" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <p>Пожалуйста, введите в строку ввода 'День' число от 1 до 31!</p>
+        </div>
+    </div>
+
+    <div id="isMonth" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <p>Пожалуйста, введите в строку ввода 'Месяц' число от 1 до 12!</p>
+        </div>
+    </div>
+
+    <div id="isYear" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <p>Пожалуйста, введите в строку ввода 'Год' число от 1900 до 2100!</p>
+        </div>
+    </div>
+
+    <div class="body-container">
+        <table class="table-mod">
+            <tbody>
+                <tr>
+                    <td>Дата рождения</br><spna id="data">00.00.0000</spna></td>
+                    <td>Дополнительные числа</br><spna id="first-number">00</spna> <spna id="second-number">00</spna> <spna id="third-number">00</spna> <spna id="fourth-number">00</spna></td>
+                    <td>Число судьбы</br><spna id="destiny">-</spna></td>
+                    <td>Темперамент</br><spna id="temperament-cell">-</spna></td>
+                </tr>
+                <tr>
+                    <td>Характер<br/><span id="character-cell">-</span></td>
+                    <td>Здоровье<br/><span id="health-cell">-</span></td>
+                    <td>Удача<br/><span id="luck-cell">-</span></td>
+                    <td>Целеустремлённость<br/><span id="purposefulness-cell">-</span></td>
+                </tr>
+                <tr>
+                    <td>Энергия<br/><span id="energy-cell">-</span></td>
+                    <td>Логика<br/><span id="logic-cell">-</span></td>
+                    <td>Долг<br/><span id="duty-cell">-</span></td>
+                    <td>Семья<br/><span id="family-cell">-</span></td>
+                </tr>
+                <tr>
+                    <td>Интерес<br/><span id="interest-cell">-</span></td>
+                    <td>Труд<br/><span id="labor-cell">-</span></td>
+                    <td>Память<br/><span id="memory-cell">-</span></td>
+                    <td>Привычки<br/><span id="stable-cell">-</span></td>
+                </tr>
+                <tr>
+                    <td>&nbsp;</td>
+                    <td>Быт<br/><span id="everydayLife-cell">-</span></td>
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <p class="p-mod">Результат матрицы в строку - <span id="matrix-inline">Пусто</span></p>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
