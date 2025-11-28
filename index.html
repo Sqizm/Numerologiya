@@ -13,37 +13,14 @@
         <h2 class="h2-mod">Рассчитать матрицу</h2>
         <h4 class="h4-mod">Введите дату рождения</h4>
 
-        <div><input class="input-mod" type="number" id="day" min="1" max="31" placeholder="День" required></div>
-        <div><input class="input-mod" type="number" id="month" min="1" max="12" placeholder="Месяц" required></div>
-        <div><input class="input-mod" type="number" id="year" placeholder="Год" required></div>
+        <div><input class="input-mod" type="text" id="birthdate" placeholder="ДД.ММ.ГГГГ" required></div>
         <button class="button-mod" id="calculate">Рассчитать</button>
     </div>
 
     <div id="myModal" class="modal">
         <div class="modal-content">
             <span class="close">&times;</span>
-            <p>Пожалуйста, введите числа!</p>
-        </div>
-    </div>
-
-    <div id="isDay" class="modal">
-        <div class="modal-content">
-            <span class="close">&times;</span>
-            <p>Пожалуйста, введите в строку ввода 'День' число от 1 до 31!</p>
-        </div>
-    </div>
-
-    <div id="isMonth" class="modal">
-        <div class="modal-content">
-            <span class="close">&times;</span>
-            <p>Пожалуйста, введите в строку ввода 'Месяц' число от 1 до 12!</p>
-        </div>
-    </div>
-
-    <div id="isYear" class="modal">
-        <div class="modal-content">
-            <span class="close">&times;</span>
-            <p>Пожалуйста, введите в строку ввода 'Год' число от 1900 до 2100!</p>
+            <p>Пожалуйста, введите дату рождения корректно!</p>
         </div>
     </div>
 
@@ -51,9 +28,11 @@
         <table class="table-mod">
             <tbody>
                 <tr>
-                    <td>Дата рождения</br><spna id="data">00.00.0000</spna></td>
-                    <td>Дополнительные числа</br><spna id="first-number">00</spna> <spna id="second-number">00</spna> <spna id="third-number">00</spna> <spna id="fourth-number">00</spna></td>
-                    <td>Число судьбы</br><spna id="destiny">-</spna></td>
+                    <td colspan="3" class="align-left-cell">
+                        Дата рождения: <span id="data">00.00.0000</span><br/>
+                        Дополнительные числа: <span id="first-number">00</span> <span id="second-number">00</span> <span id="third-number">00</span> <span id="fourth-number">00</span><br/>
+                        Число судьбы: <span id="destiny">-</span>
+                    </td>
                     <td>Темперамент</br><spna id="temperament-cell">-</spna></td>
                 </tr>
                 <tr>
@@ -84,7 +63,17 @@
         </table>
     </div>
 
-    <p class="p-mod">Результат матрицы в строку - <span id="matrix-inline">Пусто</span></p>
+    <p class="p-mod">Результат матрицы в строку:<br/>
+        <span id="matrix-inline" style="cursor: pointer; user-select: none;" class="copyable-text">
+            Пусто
+        </span>
+    </p>
+
+    <footer>
+        <div class="footer-mod">
+            <p>Created by <a href="https://t.me/nicknine">nicknine</a></p>
+        </div>
+    </footer>
 
     <script src="js/script.js"></script>
 </body>

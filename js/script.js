@@ -1,12 +1,39 @@
 Telegram.WebApp.ready();
 
+document.getElementById('birthdate').addEventListener('input', function(e) {
+    let input = e.target.value.replace(/\D/g, '');
+    
+    if (input.length > 8) {
+        input = input.substring(0, 8);
+    }
+    
+    // Добавляем точки автоматически
+    if (input.length > 4) {
+        input = input.substring(0, 2) + '.' + input.substring(2, 4) + '.' + input.substring(4);
+    } else if (input.length > 2) {
+        input = input.substring(0, 2) + '.' + input.substring(2);
+    }
+    
+    e.target.value = input;
+});
+
+function getDateParts() {
+    const value = document.getElementById('birthdate').value;
+    const cleanValue = value.replace(/[^\d.]/g, '');
+    const parts = cleanValue.split('.').filter(part => part !== '');
+    
+    return {
+        day: parts[0] || '',
+        month: parts[1] || '',
+        year: parts[2] || ''
+    };
+}
+
 document.getElementById('calculate').addEventListener('click', function() {
-    const day = parseInt(document.getElementById('day').value, 10);
-    const month = parseInt(document.getElementById('month').value, 10);
-    const year = parseInt(document.getElementById('year').value, 10);
+    const { day, month, year} = getDateParts();
 
     // Проверка на введенные числа
-    if (isNaN(day) || isNaN(month) || isNaN(year)) {
+    if (day.length !== 2 || month.length !== 2 || year.length !== 4) {
         const modal = document.getElementById("myModal");
         modal.style.display = 'block';
 
@@ -23,37 +50,7 @@ document.getElementById('calculate').addEventListener('click', function() {
 
         return; // Останавливаем выполнение функции, если не введены числа
     }
-
-    function displayWarning(elementId) {
-        const element = document.getElementById(elementId);
-        element.style.display = 'block';
-
-        const span = document.getElementsByClassName("close")[0];
-        span.addEventListener("click", function() {
-            element.style.display = "none";
-        });
-
-        window.addEventListener("click", function(event) {
-            if (event.target == element) {
-                element.style.display = "none";
-            }
-        });
-    }
-
-    if (!Number.isInteger(day) || day < 1 || day > 31) {
-        displayWarning("isDay");
-        return;
-    }
-
-    if (!Number.isInteger(month) || month < 1 || month > 12) {
-        displayWarning("isMonth");
-        return;
-    }
-
-    if (!Number.isInteger(year) || year < 1900 || year > 2100) {
-        displayWarning("isYear");
-        return;
-    }
+    
 
     // Выводим дату рождения.
     document.getElementById('data').textContent = `${day}.${month}.${year}`;
@@ -135,7 +132,12 @@ document.getElementById('calculate').addEventListener('click', function() {
     document.getElementById('stable-cell').textContent = getStable;
 
     // Расчёт матрицы в строку
-    document.getElementById('matrix-inline').textContent = `${getCharacter}/${getEnergy}/${getInterest}/${getHealth}/${getLogic}/${getLabor}/${getLuck}/${getDuty}/${getMemory}; ЧС:${destinyNumber} Б:${getEverydayLife} Т:${getTemperament} Ц:${getPurposefulness} С:${getFamily} П:${getStable}`;
+    document.getElementById('matrix-inline').innerHTML = `
+    <svg class="copy-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+    </svg>
+    ${getCharacter}/${getEnergy}/${getInterest}/${getHealth}/${getLogic}/${getLabor}/${getLuck}/${getDuty}/${getMemory}; ЧС:${destinyNumber} Б:${getEverydayLife} Т:${getTemperament} Ц:${getPurposefulness} С:${getFamily} П:${getStable}`;
 });
 
 // Функция для подсчета суммы цифр числа
@@ -177,4 +179,45 @@ function getOccurrencesOfDigit(numbers, digit) {
         }
     }
     return occurrences;
+}
+
+document.getElementById('matrix-inline').addEventListener('click', async function() {
+    const textToCopy = this.textContent;
+    
+    try {
+        // Пробуем современный API
+        if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(textToCopy);
+        } else {
+            // Fallback для старых браузеров
+            const textarea = document.createElement('textarea');
+            textarea.value = textToCopy;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+        }
+        
+        // Показываем уведомление об успехе
+        showCopyFeedback(this, 'Скопировано!', 'green');
+        
+    } catch (err) {
+        console.error('Ошибка копирования: ', err);
+        showCopyFeedback(this, 'Ошибка копирования', 'red');
+    }
+});
+
+function showCopyFeedback(element, message, color) {
+    const originalText = element.textContent;
+    const originalColor = element.style.color;
+    
+    element.textContent = message;
+    element.style.color = color;
+    
+    setTimeout(() => {
+        element.textContent = originalText;
+        element.style.color = originalColor;
+    }, 1000);
 }

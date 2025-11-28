@@ -28,6 +28,7 @@
         margin-bottom: 20px;
         border-radius: 8px;
         border: 2px solid rgb(107, 107, 107);
+        text-align: center;
     }
 
     .input-mod::placeholder {
@@ -54,8 +55,12 @@
         font-size: 12px;
     }
 
+    .align-left-cell {
+        text-align: left;
+    }
+
     .p-mod {
-        font-size: 11px;
+        font-size: 13px;
         margin-left: 15px;
         color: rgb(107, 107, 107);
     }
@@ -94,5 +99,48 @@
         color: #000;
         text-decoration: none;
         cursor: pointer;
+    }
+
+    .matrix-inline {
+        cursor: pointer;
+        user-select: none;
+        transition: color 0.3s ease;
+    }
+
+    .matrix-inline:hover {
+        background-color: #f0f0f0;
+    }
+
+    .copyable-text {
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 8px;
+        border-radius: 4px;
+        transition: background-color 0.2s;
+    }
+
+    .copyable-text:hover {
+        background-color: #f0f0f0;
+    }
+
+    .copy-icon, .success-icon, .error-icon {
+        flex-shrink: 0;
+    }
+
+    .footer-mod {
+        display: flexbox;
+        text-align: center;
+        margin: 180px 15px 15px;
+    }
+
+    .footer-mod p {
+        font-size: 13px;
+        color: rgb(107, 107, 107);
+    }
+
+    .footer-mod a {
+        color: rgb(107, 107, 107);
     }
 }
